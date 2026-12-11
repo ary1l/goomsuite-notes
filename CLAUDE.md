@@ -77,18 +77,23 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
 
 ## State (update me)
-- Stable: 0.98.0.7 (goomswap and goomui). The next release, 0.98.0.8, waits for the owner's go.
+- Stable: 0.98.0.7 (goomswap and goomui). 0.98.0.8 waits for the owner's go, after in-game testing.
 - On dev, untested in game:
-  - Sortie radar.
-  - Hotbar saved job layouts (goomui).
-  - Copy hotbar layout to all characters.
-  - Target / timer / recast previews.
-  - Target panel dedupe.
-  - App: see-through panels, backdrops (forest, rain, meeble, grape) and the Look sliders.
-  - App Updates: check every N hours, Install on its own (opt-in).
-  - goomui: new settings page Odyssey, Sortie, Pool (moved from Target bar and Minimap).
-  - App Hotbars: slots fill the panel; slot editor under the grid (other agent, commit 4a49951).
-- 0.98.0.8 will also bring the stable fix for the Log button crash, and the Dev builds option.
-- Stale branches for the owner to delete (all merged or superseded):
+  - goomui:
+    - Sortie radar.
+    - Saved job layouts, copy hotbar layout.
+    - Target / timer / recast previews; target panel dedupe.
+    - The new page Odyssey, Sortie, Pool, with samples: a Nostos mob, the radar (sector F), a pool whose buttons send nothing.
+    - Hotbar drag-to-move while /goomui is open (Shift + drag any time).
+  - App Home:
+    - Look: Theme, Text (default Bright on a panel), Editor line (font list, spacing, size, scale).
+    - Characters row wraps.
+    - Updates: check every 15 min to 12 h; Install updates automatically, whose game reloads are held until "Reload in game now".
+  - App Hotbars:
+    - Slots fill the panel; tools on a panel; panels at least 85% solid.
+    - Slot editor (other agent, 4a49951; reviewed: OK).
+- The owner finds the app's Hotbars page still ugly. Ask what exactly before redoing it (all bars at once? bigger?).
+- 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
+- Stale branches to delete (the owner, in the web UI):
   - goomswap: claude/app-update-move-*, app-update-new-*, hb-editor-ctx-*, v0987-*, cool-mendel-2xw5ti.
   - GoomUI: claude/sp-icons-*, st-queued-*, v0987-*.
