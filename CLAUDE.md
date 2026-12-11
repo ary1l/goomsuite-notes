@@ -35,8 +35,9 @@ Everything else in this file applies to goomui too. goomui only:
 
 ## Branches and releases (strict)
 - All work goes to **`dev`**, in both repos.
-  - Every push to `dev` builds the `dev-build` pre-release (`.github/workflows/dev.yml`). Players on "Dev builds" (the app: Ctrl+Shift on Home) get it.
-  - For about a minute after a push, the dev-build release is being remade, so the app may report not found or an old zip. That is normal.
+  - Every push to `dev` builds a zip and `release.json` on the hidden orphan branch `builds` (`.github/workflows/dev.yml`, force-pushed by the workflow). Players on "Dev builds" (the app: Ctrl+Shift on Home) get it. The old `dev-build` pre-release is still made for apps before 0.98.0.8; drop it after that release.
+  - raw.githubusercontent.com caches about 5 minutes: after a push the app may see the previous build for a while.
+  - Commit messages: blank line before the trailers, or `%s` (the notes) takes them in.
 - **Never push to `main` and never open a PR to `main`** unless the owner says so in that chat. Main is stable; the owner merges after testing in game.
 - **Never bump the version** unless the owner asks for a release. A bump on main publishes a release to every player:
   - goomswap: `gcinclude.Version` in `common/gcinclude.lua` (a change on main triggers `release.yml`).
