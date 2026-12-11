@@ -72,6 +72,10 @@ Before you end, or when the owner says they're switching chats, update **State**
 
 Keep it under 25 lines and replace stale lines; don't append forever.
 
+## Goals (owner's direction)
+- Rename the app to **GoomSuite.exe** (it is GoomSwap.exe now). Plan it before coding: the updater replaces the running exe by name, older apps (0.98.0.5 and older can't self-update) look for GoomSwap.exe, and shortcuts point at it.
+- Let the app control goomui as well (today it only edits goomui's hotbar.lua). Ask the owner which goomui settings first.
+
 ## State (update me)
 - Stable: 0.98.0.7 (goomswap and goomui). The next release, 0.98.0.8, waits for the owner's go.
 - On dev, untested in game:
