@@ -73,7 +73,7 @@ Before you end, or when the owner says they're switching chats, update **State**
 Keep it under 25 lines and replace stale lines; don't append forever.
 
 ## Goals (owner's direction)
-- Dropped: renaming the app to GoomSuite.exe (it would complicate self-update). Don't bring it back.
+- GoomSuite name: the owner would like it, but self-update matters more. The exe file stays GoomSwap.exe. A display-only rename (window title, Home) is OK if the owner asks.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
 
 ## State (update me)
@@ -86,6 +86,7 @@ Keep it under 25 lines and replace stale lines; don't append forever.
   - Target panel dedupe.
   - App: see-through panels, backdrops (forest, rain, meeble, grape) and the Look sliders.
   - App Updates: check every N hours, Install on its own (opt-in).
+  - goomui: new settings page Odyssey, Sortie, Pool (moved from Target bar and Minimap).
   - App Hotbars: slots fill the panel; slot editor under the grid (other agent, commit 4a49951).
 - 0.98.0.8 will also bring the stable fix for the Log button crash, and the Dev builds option.
 - Stale branches for the owner to delete (all merged or superseded):
