@@ -73,12 +73,7 @@ Before you end, or when the owner says they're switching chats, update **State**
 Keep it under 25 lines and replace stale lines; don't append forever.
 
 ## Goals (owner's direction)
-- GoomSuite name: the owner would like it, but self-update matters more. The exe file stays GoomSwap.exe. Display name is GoomSuite now (window title, Home). Plan for a real GoomSuite.exe, only when the owner says go:
-  1. Release A: the zip ships GoomSwap.exe and GoomSuite.exe (the same build; about 1 MB each). restart() starts GoomSuite.exe when it's there. At start, GoomSwap.exe with a GoomSuite.exe of its version beside it starts that and quits; GoomSuite.exe removes GoomSwap.exe.
-  2. Keep t.identity 'goomswap-companion' (the save folder: settings and the link key the game reads).
-  3. Change the GoomSwap.exe strings in gclink.lua, setup.lua and release.yml, and the docs.
-  4. Keep shipping both names for a few releases (for players who skip some), then drop GoomSwap.exe.
-  5. 0.98.0.5 and older can't self-update: those players replace the exe by hand either way.
+- Dropped for good: any GoomSuite rename (exe or display). The app stays GoomSwap. Don't bring it back.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
 
 ## State (update me)
