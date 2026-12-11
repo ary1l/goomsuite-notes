@@ -100,7 +100,9 @@ Keep it under 25 lines and replace stale lines; don't append forever.
   - goomui: minimap border is soft edge fades (7baf1d7); hotbar hover badges (afbe33e); Bar look Frame visible (lifted colour, a88477c).
   - goomui, later: rounded bars incl. party list (one slider); fade / glass on rounded ends; Settings sliders right-click = type a value / default; minimap Letters removed, Map edge default; Map details button renamed; perf KB/s column and sub-timers; Hotbars less churn (1a01c18); Bind window Spells Type filter, trusts hidden (4d2f553).
   - App Home: updates beside the mascot, bigger Check button; dev builds from the hidden `builds` branch.
-- Perf (owner's `/goomui perf 20`, combat, before 1a01c18): goomui ~2 ms of a ~34 ms frame; Lua 1.3 MB/s; Hotbars 320 KB/s, Timers 181, Minimap 174, Rings 159; Rings: draw longest 8.6 ms. Next: Rings draw spike, Timers / Minimap churn.
+  - App Home Running row: each connected box's GoomSwap (hello.gs, needs /lac reload once) and goomui (goomui writes config/addons/goomui/running/<Name>.txt), Reload goomui per box / all; Last checked time.
+  - goomui perf: Rings call the D3D vtable directly (Ashita's d3d8 lib allocates per call), plain vertex writes; theme.font_push caches style / font; Crystal redone (6 sides, tilt, girdle, glint).
+- Perf (owner's `/goomui perf 20`, combat, before 1a01c18): goomui ~2 ms of a ~34 ms frame; Lua 1.3 MB/s; Hotbars 320 KB/s, Timers 181, Minimap 174, Rings 159; Rings: draw longest 8.6 ms. After (build .49): Lua 0.9 MB/s, Rings draw 50 KB/s longest 3.4 ms, goomui longest frame 4.7 ms. Next: Hotbars 225 KB/s (not state, not file check: drawing / input), Minimap 170.
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
