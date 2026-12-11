@@ -95,7 +95,9 @@ Keep it under 25 lines and replace stale lines; don't append forever.
     - Rework (1a5429c): every bar at once, each its own palette (copy, rename, delete); drag between bars; Copy, save, load (job to job, to / from another character, saved layouts shared with goomui).
   - goomui timers: cycle detection at <5 s (no refill flash); long names cut with '..'.
   - App (58525b3): Set editor button on the strip; editor reading pane near solid over a backdrop; grey text brighter with Text: Bright; When it went on up to 9 lines; GoomSwap settings window solid, its pages list on a panel; the Editor menu's look rows replaced by one line to Home > Look (in game unchanged).
-- Waiting on the owner: `/goomui perf 20` output (busy spot) before any goomui perf changes; what they want of the minimap border.
+  - App, later: Home scrolls; field widths and strip icons from the font; full font-size pass (6197aaa); What goes on: coloured section bands, Equip order as cards with slot chips, roomier app Compact (303d897); update card version columns sized to the text (214616a).
+  - goomui: minimap border is soft edge fades (7baf1d7); hotbar hover badges (afbe33e); Bar look Frame visible (lifted colour, a88477c).
+- Waiting on the owner: `/goomui perf 20` output (busy spot) before any goomui perf changes.
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
