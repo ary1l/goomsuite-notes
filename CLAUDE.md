@@ -98,7 +98,9 @@ Keep it under 25 lines and replace stale lines; don't append forever.
   - App (58525b3): Set editor button on the strip; editor reading pane near solid over a backdrop; grey text brighter with Text: Bright; When it went on up to 9 lines; GoomSwap settings window solid, its pages list on a panel; the Editor menu's look rows replaced by one line to Home > Look (in game unchanged).
   - App, later: Home scrolls; field widths and strip icons from the font; full font-size pass (6197aaa); What goes on: coloured section bands, Equip order as cards with slot chips, roomier app Compact (303d897); update card version columns sized to the text (214616a).
   - goomui: minimap border is soft edge fades (7baf1d7); hotbar hover badges (afbe33e); Bar look Frame visible (lifted colour, a88477c).
-- Waiting on the owner: `/goomui perf 20` output (busy spot) before any goomui perf changes.
+  - goomui, later: rounded bars incl. party list (one slider); fade / glass on rounded ends; Settings sliders right-click = type a value / default; minimap Letters removed, Map edge default; Map details button renamed; perf KB/s column and sub-timers; Hotbars less churn (1a01c18); Bind window Spells Type filter, trusts hidden (4d2f553).
+  - App Home: updates beside the mascot, bigger Check button; dev builds from the hidden `builds` branch.
+- Perf (owner's `/goomui perf 20`, combat, before 1a01c18): goomui ~2 ms of a ~34 ms frame; Lua 1.3 MB/s; Hotbars 320 KB/s, Timers 181, Minimap 174, Rings 159; Rings: draw longest 8.6 ms. Next: Rings draw spike, Timers / Minimap churn.
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
