@@ -92,7 +92,11 @@ Keep it under 25 lines and replace stale lines; don't append forever.
   - App Hotbars:
     - Slots fill the panel; tools on a panel; panels at least 85% solid.
     - Slot editor (other agent, 4a49951; reviewed: OK).
-- The owner finds the app's Hotbars page still ugly. Ask what exactly before redoing it (all bars at once? bigger?).
+    - Rework (1a5429c): every bar at once, each its own palette (copy, rename, delete); drag between bars; Copy, save, load (job to job, to / from another character, saved layouts shared with goomui).
+  - goomui timers: cycle detection at <5 s (no refill flash); long names cut with '..'.
+  - App (58525b3): Set editor button on the strip; editor reading pane near solid over a backdrop; grey text brighter with Text: Bright; When it went on up to 9 lines; GoomSwap settings window solid, its pages list on a panel; the Editor menu's look rows replaced by one line to Home > Look (in game unchanged).
+- Waiting on the owner: `/goomui perf 20` output (busy spot) before any goomui perf changes; what they want of the minimap border.
+- Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
   - goomswap: claude/app-update-move-*, app-update-new-*, hb-editor-ctx-*, v0987-*, cool-mendel-2xw5ti.
