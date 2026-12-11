@@ -102,7 +102,8 @@ Keep it under 25 lines and replace stale lines; don't append forever.
   - App Home: updates beside the mascot, bigger Check button; dev builds from the hidden `builds` branch.
   - App Home Running row: each connected box's GoomSwap (hello.gs, needs /lac reload once) and goomui (goomui writes config/addons/goomui/running/<Name>.txt), Reload goomui per box / all; Last checked time.
   - goomui perf: Rings call the D3D vtable directly (Ashita's d3d8 lib allocates per call), plain vertex writes; theme.font_push caches style / font; Crystal redone (6 sides, tilt, girdle, glint).
-- Perf (owner's `/goomui perf 20`, combat, before 1a01c18): goomui ~2 ms of a ~34 ms frame; Lua 1.3 MB/s; Hotbars 320 KB/s, Timers 181, Minimap 174, Rings 159; Rings: draw longest 8.6 ms. After (build .49): Lua 0.9 MB/s, Rings draw 50 KB/s longest 3.4 ms, goomui longest frame 4.7 ms. Next: Hotbars 225 KB/s (not state, not file check: drawing / input), Minimap 170.
+- Perf (owner's `/goomui perf 20`, combat, before 1a01c18): goomui ~2 ms of a ~34 ms frame; Lua 1.3 MB/s; Hotbars 320 KB/s, Timers 181, Minimap 174, Rings 159; Rings: draw longest 8.6 ms. After (build .49): Lua 0.9 MB/s, Rings draw 50 KB/s longest 3.4 ms, goomui longest frame 4.7 ms. Next: Hotbars 225 KB/s (not state, not file check: drawing / input), Minimap 170. Since: perf.now no longer boxes an int64 (sub-timers inflated KB); new subs Hotbars: empty slots / slot art / key labels, flash; Minimap: dot scan / paint. Lua side of slot drawing looks clean: suspect sol2 ImGui calls; read the next run's subs before changing more.
+  - App: updater.SRC.<key> (lac / icons were read by index from SOURCES, which holds assets at 3: wrong checks). Home Running shows newest per addon (LAC: the pinned one).
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
