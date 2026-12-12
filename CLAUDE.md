@@ -36,6 +36,11 @@ Everything else in this file applies to goomui too. goomui only:
 
 ## Branches and releases (strict)
 - Owner (Dec 12): always OK to push / merge straight into private `alpha`, no PR, no asking. Never dev or public without asking.
+- Branch rule (owner, Dec 12 after 0.98.0.8): alpha = all new and possibly breaking work (owner only). alpha -> dev (owner +
+  RagingMonkeyMan) only on the owner's word after he tried it. dev -> main only on his word. dev must stay a working
+  fallback, so no rushed fix is ever needed during an event. No workflow moves alpha to dev (dev.yml only builds each
+  branch into builds / builds-alpha). Gap: the app never installs an older build, so switching Alpha or Dev off does
+  not roll back (alpha builds are numbered higher than dev's); a fallback needs a "go back" install.
 - New work goes to **`alpha`** first, in both private repos (`git push private alpha`; the owner's channel: app Home, Ctrl+Alt+A, "Alpha builds"; branch `builds-alpha`). Until the owner deletes the public `alpha`/`dev`, push them there too only when a step says so.
   - Promote to `dev` only when the owner says (after testing): `git checkout dev && git merge --ff-only alpha && git push private dev`. Keep dev an ancestor of alpha; a fix needed on dev goes to alpha first, then promote.
   - Same `dev.yml` builds both, one run counter: later build always newer.
