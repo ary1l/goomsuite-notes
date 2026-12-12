@@ -130,6 +130,8 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - Crash .104 FIXED (owner confirmed in game, .106): 1a00147 ring.lua GR_V scratch held only via ffi.cast -> GC freed it -> heap
   corruption ('2175:' globals, goomui.luaP, AV in whatever drew next). Rule: anchor every ffi.new that is only reached via ffi.cast.
   JIT limits (maxtrace=4000/maxmcode=8192) restored in a38e339 after a wrong-suspect revert.
+- Owner's JIT is moonjit 2.2.0 (lj_traceerr.h: 5 blacklisted, 16 NYI return to lower frame, 34 NYI register coalescing).
+  Perf .107: Lua 491 KB/s, 9 flushes/20 s, aborts: ring crystal/tint (fixed 11076e0, untested), party.lua:992 err 5 (400), goomui.lua:427 err 16 (97).
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
