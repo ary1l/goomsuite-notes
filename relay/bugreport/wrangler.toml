@@ -1,0 +1,12 @@
+name = "goomsuite-report"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# per IP: 2 reports a minute (Cloudflare allows a period of 10 or 60 s)
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 2
+  period = 60
