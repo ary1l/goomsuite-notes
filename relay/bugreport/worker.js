@@ -43,8 +43,10 @@ export default {
     const part = PARTS.includes(r.part) ? r.part : 'Other';
     const version = clean(r.version, 40).replace(/[^\w.\- ]/g, '');
     const firstLine = String(r.text || '').trim().split('\n')[0].slice(0, 70).replace(/@/g, '@\u200b');
-    const title = `[${part}] ${firstLine}`;
-    const body = `**Sent from the app** (${version || 'version ?'})\n\n${text}\n\n`
+    const category = String(r.category || '').slice(0, 30).replace(/[^\w/ .\-]/g, '').trim();
+    const title = `[${part}${category ? ' · ' + category : ''}] ${firstLine}`;
+    const from = part === 'App' ? 'the app' : part === 'Other' ? 'GoomSuite' : part;
+    const body = `**Sent from ${from}** (${version || 'version ?'})${category ? ` · about: ${category}` : ''}\n\n${text}\n\n`
       + `<details><summary>Diagnostics</summary>\n\n\`\`\`\n${clean(r.info, MAX_INFO).replace(/```/g, "'''")}\n\`\`\`\n</details>\n`;
     const gh = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
       method: 'POST',
