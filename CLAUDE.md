@@ -57,6 +57,8 @@ Everything else in this file applies to goomui too. goomui only:
 - Check that you made no new globals. List the GGET names in `luajit -bl <file>`; only builtins and the known globals are allowed:
   - `gFunc`, `gProfile`, `gcmove`, `GcEditLook`, `ImGuiCol_Button`.
   - Ashita globals in goomui.
+- Run `python3 <notes>/tools/ffi_anchor_check.py <repo dirs>`: an ffi.new buffer reached only through ffi.cast is freed by the GC
+  and writes through the pointer corrupt the Lua heap (goomui .104 crash). It must print nothing.
 - A local function must be defined above its first use. A call to a later local looks up a global, which is nil at runtime: this crashed the Log button once.
 - New app files (pictures etc.) must also be added to the `cp` line in `companion/build/build.sh`.
 - Don't claim something works in game. Say it compiles and the owner should test it.
