@@ -51,6 +51,8 @@ Everything else in this file applies to goomui too. goomui only:
 - Before you push: `git pull --ff-only private alpha`. If that fails, merge; never force-push.
 
 ## Release checklist 0.99 (ON HOLD, owner Dec 12 16:56 UTC: "stop and wait to polish everything first": waits until the polish pass covers every page and a new go from him; no date; was 0.98.0.8)
+0.99 = feature-complete (owner Dec 12 19:22 UTC): includes the new goomui modules going to alpha (Vanish, ZoneLines,
+Tourist, our own Autojoin). After 0.99: testing and debugging (further addons too), then finalize 1.0.
 1. Owner tests on Alpha with key (Key accepted). Owner (Dec 12): release likely comes before RagingMonkeyMan is ready; he moves to keyed builds through the release (his testing: next cycle). Promote alpha -> private dev on owner's go.
 2. Final pass on private dev: luajit/GGET/ffi checks, docs, commit subjects read as notes.
 3. Bump on private dev only on owner's go: goomswap `gcinclude.Version` and goomui `addon.version` to 0.99 (build companion exe with build.sh and commit it to match, else release.yml warns).
@@ -58,8 +60,9 @@ Everything else in this file applies to goomui too. goomui only:
 5. Check: both releases exist with assets, app on stable sees 0.99 (U.Newer compares each number: 99 > 98), a Dev app on public dev sees 0.99.N as newer than 0.98.0.7.x.
 6. Cleanup (owner, web UI): public alpha + builds-alpha any time; public dev, builds, dev-build only after RagingMonkeyMan shows Key accepted (old apps' dev channel; after the release they move to 0.99 anyway); then drop the public dev-build step from dev.yml.
 - Public app on release: stable players update to 0.99 (app, GoomSwap, goomui); players with Dev on and no key get 'needs your tester key' and nothing from dev.
-- Order to the release: owner tests Battle log, then Einherjar + RoE, on alpha; promote to dev; 0.99 on his go. After
-  0.99: new work on alpha, then dev testing, toward 1.0 (owner picks the version numbers).
+- Order to the release: finish features + polish on alpha (0.99 is feature-complete); promote to dev; 0.99 on his go.
+  After 0.99: testing and debugging, no new features, then 1.0 (owner picks the version numbers).
+- 0.99 release notes: no draft yet (release.yml uses GitHub's generated notes from commit subjects).
 
 ## Commit messages are the release notes
 `dev.yml` and the app show `git log --format='- %s'` as "What's new". So:
