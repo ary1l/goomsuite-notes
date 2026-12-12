@@ -106,7 +106,7 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
 
 ## State (update me)
-Stable: 0.98.0.8 (both), released Dec 12 20:40 UTC (owner: keep 0.98.x, not 0.99). Next: testing and debugging,
+Stable: 0.98.1 (both), released Dec 12 22:53 UTC (security; needs the owner's signature: sign.sh release-all 0.98.1, then attach each .sig to its release). Next: testing and debugging,
 then 1.0. Notes for players: .github/release-notes.md (release.yml uses it when its first line names the version).
 **Features locked (owner, Dec 12):** no new features for 0.99/1.0; only bug fixes and polish unless the owner says otherwise.
 All below is on private alpha or dev and untested in game unless it says so.
