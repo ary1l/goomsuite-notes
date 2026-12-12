@@ -131,7 +131,10 @@ Keep it under 25 lines and replace stale lines; don't append forever.
   corruption ('2175:' globals, goomui.luaP, AV in whatever drew next). Rule: anchor every ffi.new that is only reached via ffi.cast.
   JIT limits (maxtrace=4000/maxmcode=8192) restored in a38e339 after a wrong-suspect revert.
 - Owner's JIT is moonjit 2.2.0 (lj_traceerr.h: 5 blacklisted, 16 NYI return to lower frame, 34 NYI register coalescing).
-  Perf .107: Lua 491 KB/s, 9 flushes/20 s, aborts: ring crystal/tint (fixed 11076e0, untested), party.lua:992 err 5 (400), goomui.lua:427 err 16 (97).
+  Perf .107 -> .109 (11076e0 crystal/tint branchless): compiled 6672 -> 710, aborts 3291 -> 658, flushes 9 -> 0 (not combat);
+  Hotbars 234 -> 96 KB/s, Rings 251 -> 77, Party 168 -> 64. Most module KB was JIT recording churn, not module Lua.
+  fec4d08 (.110, untested): fade branchless via set_hub, draw_crystal jit.off. /goomui perf prints flush causes (1f188bd).
+  Left: err 7/16/5 small (bar.lua:2263, ring 2507, goomui 432, party 946, bufftimers 199). Next: owner's combat perf 20.
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
