@@ -16,7 +16,7 @@ const json = (status, obj) => new Response(JSON.stringify(obj), {
 // no @mentions (no pings), no HTML, kept short
 function clean(s, max) {
   s = String(s || '').replace(/\r/g, '').slice(0, max);
-  return s.replace(/@/g, '@​').replace(/</g, '&lt;');
+  return s.replace(/@/g, '@\u200b').replace(/</g, '&lt;');
 }
 
 export default {
