@@ -15,7 +15,7 @@ Read all of this before touching anything. The owner tests in game; you can't.
 
 ## Start of every chat
 - Attach and clone ary1l/goomswap and ary1l/GoomUI (if missing).
-- `git checkout dev` in both.
+- `git checkout alpha` in both.
 
 ## Repos
 - **ary1l/goomsuite-notes** (this repo, private) holds these rules and the State below. Never copy them into the public repos.
@@ -34,7 +34,10 @@ Everything else in this file applies to goomui too. goomui only:
 - **Hand off:** goomui's changes go in the State section below too.
 
 ## Branches and releases (strict)
-- All work goes to **`dev`**, in both repos.
+- New work goes to **`alpha`** first, in both repos (the owner's channel: app Home, Ctrl+Shift+Alt, "Alpha builds"; hidden branch `builds-alpha`).
+  - Promote to `dev` only when the owner says (after testing): `git checkout dev && git merge --ff-only alpha && git push origin dev`. Keep dev an ancestor of alpha; a fix needed on dev goes to alpha first, then promote.
+  - Same `dev.yml` builds both, one run counter: later build always newer.
+- Then **`dev`** (testers), in both repos.
   - Every push to `dev` builds a zip and `release.json` on the hidden orphan branch `builds` (`.github/workflows/dev.yml`, force-pushed by the workflow). Players on "Dev builds" (the app: Ctrl+Shift on Home) get it. The old `dev-build` pre-release is still made for apps before 0.98.0.8; drop it after that release.
   - raw.githubusercontent.com caches about 5 minutes: after a push the app may see the previous build for a while.
   - Commit messages: blank line before the trailers, or `%s` (the notes) takes them in.
@@ -42,9 +45,9 @@ Everything else in this file applies to goomui too. goomui only:
 - **Never bump the version** unless the owner asks for a release. A bump on main publishes a release to every player:
   - goomswap: `gcinclude.Version` in `common/gcinclude.lua` (a change on main triggers `release.yml`).
   - goomui: `addon.version` in `goomui.lua`.
-- If your session gave you a `claude/...` branch, still commit to and push `dev`. Don't leave work on side branches.
-- Before you start: `git fetch origin dev && git checkout dev && git pull --ff-only`. Another agent may have pushed.
-- Before you push: `git pull --ff-only origin dev`. If that fails, merge; never force-push.
+- If your session gave you a `claude/...` branch, still commit to and push `alpha`. Don't leave work on side branches.
+- Before you start: `git fetch origin alpha dev && git checkout alpha && git pull --ff-only`. Another agent may have pushed.
+- Before you push: `git pull --ff-only origin alpha`. If that fails, merge; never force-push.
 
 ## Commit messages are the release notes
 `dev.yml` and the app show `git log --format='- %s'` as "What's new". So:
@@ -80,6 +83,7 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
 
 ## State (update me)
+- Alpha channel added (goomswap b3e3e20, goomui 9cb277a): app Home Ctrl+Shift+Alt > Alpha builds. Untested in app. dev == alpha now.
 - Stable: 0.98.0.7 (goomswap and goomui). 0.98.0.8 waits for the owner's go, after in-game testing.
 - On dev, untested in game:
   - goomui:
