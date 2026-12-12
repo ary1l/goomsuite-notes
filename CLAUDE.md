@@ -125,6 +125,9 @@ All below is on private alpha or dev and untested in game unless it says so.
   hints, tHotBar / tCrossBar import, palette follows weapon + weapon ticks, Cure burst on undead, GEO / AAEV hidden in
   towns, Sortie boss room, icons set 4 (assets 642a2bd).
 - **GoomSwap:** grip spam fix (a0a4f8e, 76d3b16), "Pack, then Get gear" label (72faf72).
+- **Security (Dec 12, alpha 1044 / 1056):** lac/assets pinned by commit, lac/assets/icons digests (manifest.py); text-only
+  loaders (goomui textload.lua); signed main releases: verify.lua, release.yml manifest, sign.sh; U.SIGN_KEY '' until the
+  owner sends the public key. Open: DecentWarp 'event skipped' match (game line unverified), Windows CNG check untested.
 - **Unverified:** Weapon Bash (Ignominy hands) chainbound level / duration assumed lvl1 10 s; Ready (251) left in the
   menu list (bgwiki / ffxiclopedia blocked fetches): ask the owner.
 - **Open:** bar show/hide by weapon; audit leftovers (unsaved editor edits block app close on update, non-ASCII
