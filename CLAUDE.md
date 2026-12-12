@@ -39,7 +39,7 @@ Everything else in this file applies to goomui too. goomui only:
   - Promote to `dev` only when the owner says (after testing): `git checkout dev && git merge --ff-only alpha && git push private dev`. Keep dev an ancestor of alpha; a fix needed on dev goes to alpha first, then promote.
   - Same `dev.yml` builds both, one run counter: later build always newer.
 - Then **`dev`** (testers), in both repos.
-  - Every push to `dev` builds a zip and `release.json` on the hidden orphan branch `builds` (`.github/workflows/dev.yml`, force-pushed by the workflow). Players on "Dev builds" (the app: Ctrl+Alt+D on Home, then their Tester key) get it. Private repos' builds are numbered run+1000 and read by the app via api.github.com contents (raw media type) with the key. The old `dev-build` pre-release is still made for apps before 0.98.0.8; drop it after that release.
+  - Every push to `dev` builds a zip and `release.json` on the hidden orphan branch `builds` (`.github/workflows/dev.yml`, force-pushed by the workflow). Players on "Dev builds" (the app: Ctrl+Alt+D on Home, then their Tester key) get it. Private repos' builds are numbered run+1000 and read by the app via api.github.com contents (raw media type) with the key. The old `dev-build` pre-release is still made for apps before 0.99 (was 0.98.0.8); drop it after that release.
   - Commit messages: blank line before the trailers, or `%s` (the notes) takes them in.
 - **Never push to `main` and never open a PR to `main`** unless the owner says so in that chat. Main (public ary1l repos) is stable; a release = owner's go, then push private `dev` to public `main` (ff).
 - **Never bump the version** unless the owner asks for a release. A bump on main publishes a release to every player:
