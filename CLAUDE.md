@@ -92,7 +92,8 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - goomui alpha (untested): Sortie boss room by 150 y of arena spot (3fc9d1a; owner data 102-104 y in Gartell's room); Undo/Redo (7d080fb, modules/undo.lua wraps settings.save for bar/ring/aaev/minimap); Copy settings from a character (a133ccd); hidegame chat warning once (54e1203).
 - goomui alpha (untested): maxtrace 16000 / maxmcode 16384 (ae96ec0); hotbar badges hidden during recast (c53513b); mount / GEO buff loops counted not pairs (8ea00c5, moonjit NYI bytecode = abort 7); perf code removed (379b337). Last combat perf: goomui 1.9 ms of 35 ms frame, 619 KB/s, flushes 0.
 - goomui alpha (untested): hover preview 5a5ba9a (modules/hilite.lua: page name hover outlines party/bar/hotbar/timers/map/pool+sortie/aaev; rings/cursor/geo none).
-- Owner OK'd, not done: first-run setup, settings polish, ring/cursor/geo cmds into GUI. NO profiles. Sortie: need /gui sortie where from D and E-H floors.
+- goomui alpha (untested): Welcome window once per PC after login (cfb4cff, welcome.txt flag); starter save/apply buttons in Look > All characters (d774007); Advanced folds Rings/GEO (7f7402d, W.advanced). ring/cursor/geo cmds were already all in GUI. NO profiles.
+- goomswap alpha (untested): app updates DecentWarp (ary1l/decentwarp main, version = decentwarp.lua addon.version, only where addons/decentwarp exists) 83840c2. Sortie: need /gui sortie where from D and E-H floors.
 - Alpha channel added (goomswap b3e3e20, goomui 9cb277a): app Home Ctrl+Shift+Alt > Alpha builds. Untested in app. dev == alpha now.
 - Stable: 0.98.0.7 (goomswap and goomui). 0.98.0.8 waits for the owner's go, after in-game testing.
 - On dev, untested in game:
