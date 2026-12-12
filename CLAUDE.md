@@ -79,6 +79,8 @@ Before you end, or when the owner says they're switching chats, update **State**
 Keep it under 25 lines and replace stale lines; don't append forever.
 
 ## Goals (owner's direction)
+- goomui: clean, no slop, user friendly. `/gui` = `/goomui` (works, in README / docs/commands.md / help): use it in instructions.
+- alpha is where work deviates from dev, as long as it's solid; dev gets it on the owner's "promote".
 - Dropped for good: any GoomSuite rename (exe or display). The app stays GoomSwap. Don't bring it back.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
 
