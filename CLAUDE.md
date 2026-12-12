@@ -80,7 +80,7 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 
 ## Goals (owner's direction)
 - goomui: clean, no slop, user friendly. `/gui` = `/goomui` (works, in README / docs/commands.md / help): use it in instructions.
-- goomui diagnostics (perf, bt, tdebug, tinfo, menudbg) work only in dev / alpha builds (TEST_BUILD, set by dev.yml; ea6ce39). Remove the perf code once hot paths are done.
+- goomui diagnostics (bt, tdebug, tinfo, menudbg) work only in dev / alpha builds (TEST_BUILD, set by dev.yml; ea6ce39). Perf timer REMOVED (379b337); modules/clock.lua keeps QPC now() for minimap / mapdat / zonemesh.
 - alpha is where work deviates from dev, as long as it's solid; dev gets it on the owner's "promote".
 - Dropped for good: any GoomSuite rename (exe or display). The app stays GoomSwap. Don't bring it back.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
@@ -89,7 +89,8 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - goomui alpha only (untested in game): party distance via GetServerId (0b23217); Settings Search box (fe35d6a, modules/guifind.lua reads labels from gui/party/hbpage/aaev source at first search); target bar reset kept other pages' keys, Timers reset, W.confirm two-click resets (4299dad).
 - goomui alpha (untested): target bar <st> name stuck '(Foe Lullaby)' fixed (8049534: pick 'up' only at hotbar ST flags 799/525/18; game keeps last flags); GEO rings + AAEV Hide in towns (2f5efab, modules/towns.lua from LSB zone.yaml type city).
 - goomui alpha (untested): Sortie boss room by 150 y of arena spot (3fc9d1a; owner data 102-104 y in Gartell's room); Undo/Redo (7d080fb, modules/undo.lua wraps settings.save for bar/ring/aaev/minimap); Copy settings from a character (a133ccd); hidegame chat warning once (54e1203).
-- Owner OK'd, not done: hover preview (asked owner how), first-run setup, settings polish, ring/cursor/geo cmds into GUI. NO profiles. Sortie: need /gui sortie where from D and E-H floors.
+- goomui alpha (untested): maxtrace 16000 / maxmcode 16384 (ae96ec0); hotbar badges hidden during recast (c53513b); mount / GEO buff loops counted not pairs (8ea00c5, moonjit NYI bytecode = abort 7); perf code removed (379b337). Last combat perf: goomui 1.9 ms of 35 ms frame, 619 KB/s, flushes 0.
+- Owner OK'd, not done: hover preview (proposed outline-on-page-hover, no answer), first-run setup, settings polish, ring/cursor/geo cmds into GUI. NO profiles. Sortie: need /gui sortie where from D and E-H floors.
 - Alpha channel added (goomswap b3e3e20, goomui 9cb277a): app Home Ctrl+Shift+Alt > Alpha builds. Untested in app. dev == alpha now.
 - Stable: 0.98.0.7 (goomswap and goomui). 0.98.0.8 waits for the owner's go, after in-game testing.
 - On dev, untested in game:
