@@ -61,7 +61,7 @@ Tourist, our own Autojoin). After 0.99: testing and debugging (further addons to
 6. Cleanup (owner, web UI): public alpha + builds-alpha any time; public dev, builds, dev-build only after RagingMonkeyMan shows Key accepted (old apps' dev channel; after the release they move to 0.99 anyway); then drop the public dev-build step from dev.yml.
 - Public app on release: stable players update to 0.99 (app, GoomSwap, goomui); players with Dev on and no key get 'needs your tester key' and nothing from dev.
 - Order to the release: finish features + polish on alpha (0.99 is feature-complete); promote to dev; 0.99 on his go.
-  After 0.99: testing and debugging, no new features, then 1.0 (owner picks the version numbers).
+  After 0.99: testing and debugging (further addons too), then 1.0 (owner picks the version numbers).
 - 0.99 release notes: no draft yet (release.yml uses GitHub's generated notes from commit subjects).
 
 ## Commit messages are the release notes
