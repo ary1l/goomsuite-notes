@@ -49,6 +49,15 @@ Everything else in this file applies to goomui too. goomui only:
 - Before you start: `git fetch private alpha dev && git checkout alpha && git pull --ff-only private alpha`. Another agent may have pushed.
 - Before you push: `git pull --ff-only private alpha`. If that fails, merge; never force-push.
 
+## Release checklist 0.98.0.8 (nothing done until the owner says go)
+1. Testers on keyed builds: owner on Alpha with key (Key accepted), RagingMonkeyMan on Dev with key. Promote: `git merge --ff-only alpha && git push private dev` (both repos); his app gets the 1000+ dev build; he tests.
+2. Final pass on private dev: luajit/GGET/ffi checks, docs, commit subjects read as notes.
+3. Bump on private dev only on owner's go: goomswap `gcinclude.Version` and goomui `addon.version` to 0.98.0.8 (build companion exe with build.sh and commit it to match, else release.yml warns).
+4. Public main by fast-forward (public main is an ancestor of private alpha: no merge, no squash, history kept; subjects = notes): `git push origin dev:main` per repo. release.yml makes the tag, release and zip (I can't push tags; the workflow can). goomui first or same time (the app installs both).
+5. Check: both releases exist with assets, app on stable sees 0.98.0.8, a Dev app (1000+) sees 0.98.0.8 as newer than 0.98.0.7.x.
+6. Cleanup (owner, web UI): public alpha, builds-alpha, dev, builds, dev-build pre-releases (old apps' dev channel; after the release they move to 0.98.0.8 anyway); then drop the public dev-build step from dev.yml.
+- Public app on release: stable players update to 0.98.0.8 (app, GoomSwap, goomui); players with Dev on and no key get 'needs your tester key' and nothing from dev.
+
 ## Commit messages are the release notes
 `dev.yml` and the app show `git log --format='- %s'` as "What's new". So:
 - Write one plain subject line a player understands, starting with the area, e.g. `App Hotbars: ...` or `Timers: ...`.
