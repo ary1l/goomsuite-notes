@@ -50,7 +50,7 @@ Everything else in this file applies to goomui too. goomui only:
 - Before you start: `git fetch private alpha dev && git checkout alpha && git pull --ff-only private alpha`. Another agent may have pushed.
 - Before you push: `git pull --ff-only private alpha`. If that fails, merge; never force-push.
 
-## Release checklist 0.99 (owner, Dec 12 2 AM AZ: public release as 0.99, target Sat Dec 12 2026 AZ; was 0.98.0.8; nothing done until the owner says go)
+## Release checklist 0.99 (ON HOLD, owner Dec 12: "no 0.99 til everything isnt shitty": after the UI polish pass and his go; no date; was 0.98.0.8)
 1. Owner tests on Alpha with key (Key accepted). Owner (Dec 12): release likely comes before RagingMonkeyMan is ready; he moves to keyed builds through the release (his testing: next cycle). Promote alpha -> private dev on owner's go.
 2. Final pass on private dev: luajit/GGET/ffi checks, docs, commit subjects read as notes.
 3. Bump on private dev only on owner's go: goomswap `gcinclude.Version` and goomui `addon.version` to 0.99 (build companion exe with build.sh and commit it to match, else release.yml warns).
@@ -98,8 +98,11 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
 
 ## State (update me)
-Stable: 0.98.0.7 (both). 0.99 waits for the owner's go (checklist above). All below is on private alpha or dev and
-untested in game unless it says so.
+Stable: 0.98.0.7 (both). 0.99 on hold: UI polish pass first, then the owner's go (checklist above). All below is on
+private alpha or dev and untested in game unless it says so.
+- **Owner confirmed in game (Dec 12):** Einherjar lamps, `/gcbug` window, hotbar burst / skillchain hints and weapon
+  palette swap, Welcome window, GoomSwap grip line + Pack-then-Get-gear button, app Dev builds / key / DecentWarp /
+  Hotbars editor / windowed, AAEV and GEO hidden in town.
 - **Bug reports:** relay https://goomsuite-report.aryllcycle.workers.dev (`relay/bugreport`; /report live, #169 test ok and
   closed; /ping version list added by another thread, needs its KV set up). `/gcbug` (goomswap common/gcbug.lua +
   gcedit.Bug), `/goomui bug` + Settings header bug (modules/report.lua), app strip bug + Home (ddb1792). Owner must paste
