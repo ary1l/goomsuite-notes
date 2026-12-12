@@ -139,6 +139,9 @@ Keep it under 25 lines and replace stale lines; don't append forever.
   .110 (not combat): frame 1.26 ms avg / 3.5 longest; aborts 168, flushes 0; Hotbars 99, Party 77, Target bar 78, Rings 49 KB/s; Lua 471 KB/s total.
   e34eac0 (.111, untested): hotbar refresh/pstate GetPlayer/GetParty once per frame. Party/hotbar row Lua scanned: no obvious allocs left;
   rest needs perf.sub rows inside theme.draw / gdifonts put, or a combat run. Owner hasn't run perf in combat yet.
+  fe3567c (.112, untested): target bar render makes no closures per frame (st inlined; slot/advance -> SL table).
+  Reload fail ('Addon is not currently in a valid state to be reloaded', app's /addon reload goomui): Ashita meaning
+  not found in public docs; ask owner when it happens (was goomui loaded? right after a crash?).
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
