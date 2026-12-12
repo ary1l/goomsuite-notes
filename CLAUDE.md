@@ -129,7 +129,7 @@ Keep it under 25 lines and replace stale lines; don't append forever.
   - App: updater.SRC.<key> (lac / icons were read by index from SOURCES, which holds assets at 3: wrong checks). Home Running shows newest per addon (LAC: the pinned one).
 - Crash .104 FIXED (owner confirmed in game, .106): 1a00147 ring.lua GR_V scratch held only via ffi.cast -> GC freed it -> heap
   corruption ('2175:' globals, goomui.luaP, AV in whatever drew next). Rule: anchor every ffi.new that is only reached via ffi.cast.
-  a6cc232 reverted maxtrace=4000/maxmcode=8192 (wrong suspect): restore once perf confirms.
+  JIT limits (maxtrace=4000/maxmcode=8192) restored in a38e339 after a wrong-suspect revert.
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
