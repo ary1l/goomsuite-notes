@@ -50,12 +50,12 @@ Everything else in this file applies to goomui too. goomui only:
 - Before you push: `git pull --ff-only private alpha`. If that fails, merge; never force-push.
 
 ## Release checklist 0.98.0.8 (nothing done until the owner says go)
-1. Testers on keyed builds: owner on Alpha with key (Key accepted), RagingMonkeyMan on Dev with key. Promote: `git merge --ff-only alpha && git push private dev` (both repos); his app gets the 1000+ dev build; he tests.
+1. Owner tests on Alpha with key (Key accepted). Owner (Dec 12): release likely comes before RagingMonkeyMan is ready; he moves to keyed builds through the release (his testing: next cycle). Promote alpha -> private dev on owner's go.
 2. Final pass on private dev: luajit/GGET/ffi checks, docs, commit subjects read as notes.
 3. Bump on private dev only on owner's go: goomswap `gcinclude.Version` and goomui `addon.version` to 0.98.0.8 (build companion exe with build.sh and commit it to match, else release.yml warns).
-4. Public main by fast-forward (public main is an ancestor of private alpha: no merge, no squash, history kept; subjects = notes): `git push origin dev:main` per repo. release.yml makes the tag, release and zip (I can't push tags; the workflow can). goomui first or same time (the app installs both).
+4. Public main by fast-forward (public main is an ancestor of private alpha: no merge, no squash, history kept; subjects = notes): `git push origin dev:main` per repo. Same commit also to public dev (`git push origin dev:dev`): dev.yml makes public dev-build 0.98.0.8.N, which RagingMonkeyMan's app takes (Dev on: reads only public dev-build, never releases); then he saves his key. release.yml makes the tag, release and zip (I can't push tags; the workflow can). goomui first or same time (the app installs both).
 5. Check: both releases exist with assets, app on stable sees 0.98.0.8, a Dev app (1000+) sees 0.98.0.8 as newer than 0.98.0.7.x.
-6. Cleanup (owner, web UI): public alpha, builds-alpha, dev, builds, dev-build pre-releases (old apps' dev channel; after the release they move to 0.98.0.8 anyway); then drop the public dev-build step from dev.yml.
+6. Cleanup (owner, web UI): public alpha + builds-alpha any time; public dev, builds, dev-build only after RagingMonkeyMan shows Key accepted (old apps' dev channel; after the release they move to 0.98.0.8 anyway); then drop the public dev-build step from dev.yml.
 - Public app on release: stable players update to 0.98.0.8 (app, GoomSwap, goomui); players with Dev on and no key get 'needs your tester key' and nothing from dev.
 
 ## Commit messages are the release notes
