@@ -50,7 +50,7 @@ Everything else in this file applies to goomui too. goomui only:
 - Before you start: `git fetch private alpha dev && git checkout alpha && git pull --ff-only private alpha`. Another agent may have pushed.
 - Before you push: `git pull --ff-only private alpha`. If that fails, merge; never force-push.
 
-## Release checklist 0.99 (ON HOLD, owner Dec 12: "no 0.99 til everything isnt shitty": after the UI polish pass and his go; no date; was 0.98.0.8)
+## Release checklist 0.99 (ON HOLD, owner Dec 12 16:56 UTC: "stop and wait to polish everything first": waits until the polish pass covers every page and a new go from him; no date; was 0.98.0.8)
 1. Owner tests on Alpha with key (Key accepted). Owner (Dec 12): release likely comes before RagingMonkeyMan is ready; he moves to keyed builds through the release (his testing: next cycle). Promote alpha -> private dev on owner's go.
 2. Final pass on private dev: luajit/GGET/ffi checks, docs, commit subjects read as notes.
 3. Bump on private dev only on owner's go: goomswap `gcinclude.Version` and goomui `addon.version` to 0.99 (build companion exe with build.sh and commit it to match, else release.yml warns).
@@ -98,7 +98,7 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
 
 ## State (update me)
-Stable: 0.98.0.7 (both). 0.99 on hold: UI polish pass first, then the owner's go (checklist above). All below is on
+Stable: 0.98.0.7 (both). 0.99 on hold: polish pass on every page first, then a new go from the owner (checklist above). All below is on
 private alpha or dev and untested in game unless it says so.
 - **Owner confirmed in game (Dec 12):** Einherjar lamps, `/gcbug` window, hotbar burst / skillchain hints and weapon
   palette swap, Welcome window, GoomSwap grip line + Pack-then-Get-gear button, app Dev builds / key / DecentWarp /
