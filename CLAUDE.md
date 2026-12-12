@@ -108,6 +108,7 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 ## State (update me)
 Stable: 0.98.0.8 (both), released Dec 12 20:40 UTC (owner: keep 0.98.x, not 0.99). Next: testing and debugging,
 then 1.0. Notes for players: .github/release-notes.md (release.yml uses it when its first line names the version).
+**Features locked (owner, Dec 12):** no new features for 0.99/1.0; only bug fixes and polish unless the owner says otherwise.
 All below is on private alpha or dev and untested in game unless it says so.
 - **Owner confirmed in game (Dec 12):** Einherjar lamps, `/gcbug` window, hotbar burst / skillchain hints and weapon
   palette swap, Welcome window, GoomSwap grip line + Pack-then-Get-gear button, app Dev builds / key / DecentWarp /
