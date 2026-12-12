@@ -24,6 +24,7 @@ Read all of this before touching anything. The owner tests in game; you can't.
   - Job files.
   - The companion app: `companion/` (LÖVE + cimgui, built as a fused exe by `companion/build/build.sh`).
 - **ary1l/GoomUI** is the goomui Ashita addon. Its pictures live on the orphan branch `assets`.
+- **GoomSuite/goomswap-dev** and **GoomSuite/goomui-dev** (private, org GoomSuite): the `alpha` and `dev` branches and their builds (`builds-alpha`, `builds`). Public repos keep `main`, `assets` and releases only. Remote: `git remote add private https://github.com/goomsuite/<repo>-dev` (attach with add_repo, push access).
 
 ## goomui
 Everything else in this file applies to goomui too. goomui only:
@@ -34,20 +35,19 @@ Everything else in this file applies to goomui too. goomui only:
 - **Hand off:** goomui's changes go in the State section below too.
 
 ## Branches and releases (strict)
-- New work goes to **`alpha`** first, in both repos (the owner's channel: app Home, Ctrl+Shift+Alt, "Alpha builds"; hidden branch `builds-alpha`).
-  - Promote to `dev` only when the owner says (after testing): `git checkout dev && git merge --ff-only alpha && git push origin dev`. Keep dev an ancestor of alpha; a fix needed on dev goes to alpha first, then promote.
+- New work goes to **`alpha`** first, in both private repos (`git push private alpha`; the owner's channel: app Home, Ctrl+Alt+A, "Alpha builds"; branch `builds-alpha`). Until the owner deletes the public `alpha`/`dev`, push them there too only when a step says so.
+  - Promote to `dev` only when the owner says (after testing): `git checkout dev && git merge --ff-only alpha && git push private dev`. Keep dev an ancestor of alpha; a fix needed on dev goes to alpha first, then promote.
   - Same `dev.yml` builds both, one run counter: later build always newer.
 - Then **`dev`** (testers), in both repos.
-  - Every push to `dev` builds a zip and `release.json` on the hidden orphan branch `builds` (`.github/workflows/dev.yml`, force-pushed by the workflow). Players on "Dev builds" (the app: Ctrl+Shift on Home) get it. The old `dev-build` pre-release is still made for apps before 0.98.0.8; drop it after that release.
-  - raw.githubusercontent.com caches about 5 minutes: after a push the app may see the previous build for a while.
+  - Every push to `dev` builds a zip and `release.json` on the hidden orphan branch `builds` (`.github/workflows/dev.yml`, force-pushed by the workflow). Players on "Dev builds" (the app: Ctrl+Alt+D on Home, then their Tester key) get it. Private repos' builds are numbered run+1000 and read by the app via api.github.com contents (raw media type) with the key. The old `dev-build` pre-release is still made for apps before 0.98.0.8; drop it after that release.
   - Commit messages: blank line before the trailers, or `%s` (the notes) takes them in.
-- **Never push to `main` and never open a PR to `main`** unless the owner says so in that chat. Main is stable; the owner merges after testing in game.
+- **Never push to `main` and never open a PR to `main`** unless the owner says so in that chat. Main (public ary1l repos) is stable; a release = owner's go, then push private `dev` to public `main` (ff).
 - **Never bump the version** unless the owner asks for a release. A bump on main publishes a release to every player:
   - goomswap: `gcinclude.Version` in `common/gcinclude.lua` (a change on main triggers `release.yml`).
   - goomui: `addon.version` in `goomui.lua`.
 - If your session gave you a `claude/...` branch, still commit to and push `alpha`. Don't leave work on side branches.
-- Before you start: `git fetch origin alpha dev && git checkout alpha && git pull --ff-only`. Another agent may have pushed.
-- Before you push: `git pull --ff-only origin alpha`. If that fails, merge; never force-push.
+- Before you start: `git fetch private alpha dev && git checkout alpha && git pull --ff-only private alpha`. Another agent may have pushed.
+- Before you push: `git pull --ff-only private alpha`. If that fails, merge; never force-push.
 
 ## Commit messages are the release notes
 `dev.yml` and the app show `git log --format='- %s'` as "What's new". So:
@@ -67,7 +67,7 @@ Everything else in this file applies to goomui too. goomui only:
 - Don't claim something works in game. Say it compiles and the owner should test it.
 
 ## What you can't do here (the session's GitHub proxy blocks it)
-You can't delete branches or releases, push tags, or create releases. Only REST `gh api` works. Tell the owner to do those things in the GitHub web UI.
+You can't delete branches or releases, push tags (403), or create releases. Only REST `gh api` works. Tell the owner to do those things in the GitHub web UI.
 
 ## Hand off
 Before you end, or when the owner says they're switching chats, update **State** below and push it to this repo's `main`. Fill in:
@@ -97,7 +97,8 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - goomui alpha (untested): Chat log = owner's sped-up SimpleLog inside goomui (bacb27c, f9c1fd8): modules/chatlog/ (Spike2D MIT) in own env table, on by bar.chatlog_on (off); its options/filters/colours are goomui pages Settings > Chat log > Messages / Filters / Colours (modules/chatpage.lua, save on change, /slog opens them; SimpleLog's own window + lib/ui.lua removed). Colours = FFXI chat colour numbers; the client picks the RGB (ffxiah 49314) so pages show numbers + 'Sample' prints in chat. Settings config/addons/goomui/<char>/chatlog/ (old simplelog folder imported once), Copy part 'chatlog'. use_packet_chunks NOT enabled.
 - goomui alpha (untested): Einherjar (modules/einherjar.lua, always on). RoE (56b1b17): modules/roe.lua + roe_mapping.lua (commandobill/roe MIT, Thorny names), Settings > RoE, bar.roe_on (off), /roe commands as upstream, settings alias 'roe' (ALIASES + Copy part), imports config/addons/roe/<char>/settings.lua once. Packets per XiPackets 0x010C/0x010D/0x0111/0x0112, header fixed (upstream dropped id bit 8). Owner may delete unused repos ary1l/simplelog, ary1l/einherjar.
 - goomswap alpha (untested): DecentWarp opt-in checkbox on Home (5a0ac8d: U.WantAll/U.HasAny over all game folders; Set up offers its /addon load line); app updates it from ary1l/decentwarp main (83840c2). Sortie: need /gui sortie where from D and E-H floors.
-- Alpha channel (goomswap b3e3e20, goomui 9cb277a): app Home Ctrl+Alt+A held > Alpha builds, Ctrl+Alt+D > Dev builds (f871a85, was Ctrl+Shift(+Alt)). Untested in app. Owner wants dev/alpha (source + builds) in private repos; plan sent (owner makes a read-only fine-grained 'tester key' for them + a write token as Actions secret; app gets a Tester key box stored on that PC; owner deletes public dev/alpha/builds branches after). Owner chose a free org GoomSuite (he creates it; tester: RagingMonkeyMan), repos GoomSuite/goomswap-dev + goomui-dev (private, dev/alpha source + builds; their own dev.yml pushes builds with github.token). Tester walkthrough (put beside the app's Tester key box): accept the GoomSuite invite; github.com/settings/personal-access-tokens/new; Resource owner GoomSuite; Only select repositories: goomswap-dev, goomui-dev; Repository permissions > Contents: Read-only; Generate, copy; app Home, hold Ctrl+Alt+D, tick Dev builds, paste into Tester key, Save. Docs: fine-grained token = one resource owner, select repos, no-expiry allowed; org default requires admin approval of tokens (Settings > Personal access tokens > Settings > Fine-grained tokens). DecentWarp on Home shows installed/newest version (f871a85).
+- Private dev repos live (GoomSuite org, owner made it; tester RagingMonkeyMan invited). alpha pushed to both private repos; private alpha builds 0.98.0.7.1001 OK. App (3d592df, also on public alpha .82 so the owner's app gets it): dev/alpha read from private repos with a Tester key (Home > Dev builds, key.txt in save folder, curl -K config, CreateProcess no window on Windows), walkthrough beside it. Untested in app. Key combos Ctrl+Alt+D / Ctrl+Alt+A. Tags not in private repos (push 403): dev notes lack 'changes since' list.
+- Public branch deletion (owner, web UI): alpha + builds-alpha once his app is on .82+ and an alpha 1001+ build installed with his key; dev + builds + dev-build pre-releases after promoting dev (that last public dev build carries the key box) and RagingMonkeyMan has saved his key; goomui stray claude/st-queued-1796955793 any time. Keep main, assets, releases.
 - Stable: 0.98.0.7 (goomswap and goomui). 0.98.0.8 waits for the owner's go, after in-game testing.
 - On dev, untested in game:
   - goomui:
