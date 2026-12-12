@@ -86,6 +86,8 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 - Dropped: the app controlling goomui. Instead: refine goomui's own settings menu (Odyssey / Sortie settings are hard to find).
 
 ## State (update me)
+- goomui alpha only (untested in game): party distance via GetServerId (0b23217); Settings Search box (fe35d6a, modules/guifind.lua reads labels from gui/party/hbpage/aaev source at first search); target bar reset kept other pages' keys, Timers reset, W.confirm two-click resets (4299dad).
+- Owner OK'd, not done: first-run setup, settings polish (spacing / Advanced folds), ring/cursor/geo chat cmds into GUI, app 'send perf report' button. Waiting: owner's combat /gui perf 20 on alpha.
 - Alpha channel added (goomswap b3e3e20, goomui 9cb277a): app Home Ctrl+Shift+Alt > Alpha builds. Untested in app. dev == alpha now.
 - Stable: 0.98.0.7 (goomswap and goomui). 0.98.0.8 waits for the owner's go, after in-game testing.
 - On dev, untested in game:
