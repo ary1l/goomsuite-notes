@@ -127,6 +127,9 @@ Keep it under 25 lines and replace stale lines; don't append forever.
     - Owner is short on patience: be brief, act, don't over-explain or restate what they said back to them.
   - Burst hints: Cure I-VI (spell 1-6) on undead targets (d68a0f4). modules/undead.lua: 788 name keys (lowercase alnum) from LSB data/ecosystems.yaml ecosystem 'undead' (adds family 'shadow' to the owner's FFXIclopedia list) + data/zones/*/mobs.yaml + sql/mob_pools.sql; no key shared with a non-undead mob. LSB cure.lua: undead -> useDamageSpell (Magic Burst); Curaga / Cura do not damage undead there. Regenerate: tools/undead_from_lsb.py.
   - App: updater.SRC.<key> (lac / icons were read by index from SOURCES, which holds assets at 3: wrong checks). Home Running shows newest per addon (LAC: the pinned one).
+- Crash .104 FIXED (owner confirmed in game, .106): 1a00147 ring.lua GR_V scratch held only via ffi.cast -> GC freed it -> heap
+  corruption ('2175:' globals, goomui.luaP, AV in whatever drew next). Rule: anchor every ffi.new that is only reached via ffi.cast.
+  a6cc232 reverted maxtrace=4000/maxmcode=8192 (wrong suspect): restore once perf confirms.
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
