@@ -17,6 +17,22 @@ name are already left out by the app).
 
 Optional, with Node: `npx wrangler deploy` in this folder also adds Cloudflare's rate limit binding (`wrangler.toml`).
 
+## Version list (once)
+
+The app's Home > Send version info (on by default) posts `/ping` about once a day: a random install ID, the app,
+GoomSwap and goomui versions, the channel and an optional name. Each install is one KV entry, dropped 30 days after
+its last ping. No IP is stored.
+
+1. **KV store:** dashboard > Workers KV (Storage & databases) > Create instance. Name: `goomsuite-versions`. Create.
+2. **Bind it:** Workers & Pages > `goomsuite-report` > Bindings > Add binding > KV namespace. Variable name:
+   `VERSIONS`. Namespace: `goomsuite-versions`. Add binding.
+3. **Secret:** the Worker > Settings > Variables and Secrets > Add. Type: Secret. Name: `VERSIONS_SECRET`. Value: a
+   long random password of your own.
+4. **Code:** Edit code, replace everything with `worker.js` from this folder, Deploy.
+5. **Look:** `https://goomsuite-report.<you>.workers.dev/versions?key=<the secret>` (add `&format=json` for JSON).
+
+Free KV allows 1,000 writes a day: about 1,000 installs pinging a day. To stop: delete the binding or the Worker.
+
 ## Limits
 
 24 KB per report, 4000 characters typed, 2 a minute per IP (binding, if added) and 5 per 10 minutes per IP (in the

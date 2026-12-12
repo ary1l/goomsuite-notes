@@ -19,9 +19,76 @@ function clean(s, max) {
   return s.replace(/@/g, '@\u200b').replace(/</g, '&lt;');
 }
 
+// == version info: the app POSTs /ping about once a day (Home: Send version info, on by default). One KV entry per
+// install (key: the random ID the app made), kept 30 days after its last ping, so the list is active installs only.
+// The versions ride in the entry's metadata, so /versions needs one list call and no reads. No IP is stored.
+const CHANNELS = ['stable', 'dev', 'alpha'];
+const KEEP = 30 * 86400; // seconds
+const word = (s) => String(s || '').replace(/[^\w.\- ]/g, '').trim().slice(0, 24);
+
+async function ping(request, env, ip) {
+  if (!env.VERSIONS) return json(503, { ok: false, error: 'version list not set up' });
+  if (request.headers.get('x-goomsuite') !== 'ping-1') return json(403, { ok: false, error: 'not from the app' });
+  if (env.LIMIT) { // (its own count: pings don't use up the reports' 2 a minute)
+    const { success } = await env.LIMIT.limit({ key: 'ping:' + ip });
+    if (!success) return json(429, { ok: false, error: 'too many' });
+  }
+  const raw = await request.text();
+  if (raw.length > 1000) return json(413, { ok: false, error: 'too long' });
+  let p;
+  try { p = JSON.parse(raw); } catch { return json(400, { ok: false, error: 'not a ping' }); }
+  const id = String(p.id || '');
+  if (!/^[0-9a-f]{32}$/.test(id)) return json(400, { ok: false, error: 'bad id' });
+  const meta = {
+    app: word(p.app), goomswap: word(p.goomswap), goomui: word(p.goomui),
+    channel: CHANNELS.includes(p.channel) ? p.channel : 'stable', name: word(p.name),
+    seen: new Date().toISOString().slice(0, 10),
+  };
+  await env.VERSIONS.put(id, '', { expirationTtl: KEEP, metadata: meta });
+  return json(200, { ok: true });
+}
+
+// GET /versions?key=<VERSIONS_SECRET>: the owner's counts (add &format=json for JSON)
+async function versions(url, env) {
+  if (!env.VERSIONS || !env.VERSIONS_SECRET) return json(503, { ok: false, error: 'version list not set up' });
+  const given = url.searchParams.get('key') || '';
+  const want = env.VERSIONS_SECRET;
+  let diff = given.length ^ want.length; // (compares every character: no early exit)
+  for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ given.charCodeAt(i % (given.length || 1));
+  if (diff !== 0) return json(404, { ok: false, error: 'not found' });
+  const all = [];
+  let cursor;
+  do {
+    const page = await env.VERSIONS.list({ cursor });
+    for (const k of page.keys) if (k.metadata) all.push(k.metadata);
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  const count = (field) => {
+    const c = {};
+    for (const m of all) { const v = m[field] || '(none)'; c[v] = (c[v] || 0) + 1; }
+    return Object.entries(c).sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0], 'en', { numeric: true }));
+  };
+  const named = all.filter((m) => m.name).sort((a, b) => a.name.localeCompare(b.name));
+  if (url.searchParams.get('format') === 'json') {
+    return json(200, { installs: all.length, app: count('app'), goomswap: count('goomswap'), goomui: count('goomui'),
+      channel: count('channel'), named });
+  }
+  const block = (title, rows) => `${title}\n` + rows.map(([v, n]) => `  ${v}: ${n}`).join('\n') + '\n';
+  const text = `${all.length} installs seen in the last 30 days\n\n`
+    + block('Channel', count('channel')) + '\n' + block('App', count('app')) + '\n'
+    + block('GoomSwap', count('goomswap')) + '\n' + block('goomui', count('goomui')) + '\n'
+    + `Named (${named.length})\n` + named.map((m) => `  ${m.name}: app ${m.app || '-'}, GoomSwap ${m.goomswap || '-'},`
+      + ` goomui ${m.goomui || '-'}, ${m.channel}, last seen ${m.seen}`).join('\n') + '\n';
+  return new Response(text, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (request.method === 'POST' && url.pathname === '/ping') {
+      return ping(request, env, request.headers.get('cf-connecting-ip') || 'unknown');
+    }
+    if (request.method === 'GET' && url.pathname === '/versions') return versions(url, env);
     if (request.method !== 'POST' || url.pathname !== '/report') return json(404, { ok: false, error: 'not found' });
     if (request.headers.get('x-goomsuite') !== 'report-1') return json(403, { ok: false, error: 'not from the app' });
     const ip = request.headers.get('cf-connecting-ip') || 'unknown';

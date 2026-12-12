@@ -10,3 +10,9 @@ namespace_id = "1001"
   [ratelimits.simple]
   limit = 2
   period = 60
+
+# the version list (POST /ping, GET /versions): the KV namespace's id from the dashboard (Workers KV), and the
+# secret VERSIONS_SECRET set on the Worker (Settings > Variables and Secrets)
+# [[kv_namespaces]]
+# binding = "VERSIONS"
+# id = "<the namespace id>"
