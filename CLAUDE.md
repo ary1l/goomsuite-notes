@@ -50,7 +50,7 @@ Everything else in this file applies to goomui too. goomui only:
 - Before you start: `git fetch private alpha dev && git checkout alpha && git pull --ff-only private alpha`. Another agent may have pushed.
 - Before you push: `git pull --ff-only private alpha`. If that fails, merge; never force-push.
 
-## Release checklist 0.99 (ON HOLD, owner Dec 12 16:56 UTC: "stop and wait to polish everything first": waits until the polish pass covers every page and a new go from him; no date; was 0.98.0.8)
+## Release checklist (used for 0.98.0.8 on Dec 12: alpha -> private dev -> public main + dev, one bump commit; the steps below still apply to the next release)
 0.99 = feature-complete (owner Dec 12 19:22 UTC): includes the new goomui modules going to alpha (Vanish, ZoneLines,
 Tourist, our own Autojoin). After 0.99: testing and debugging (further addons too), then finalize 1.0.
 1. Owner tests on Alpha with key (Key accepted). Owner (Dec 12): release likely comes before RagingMonkeyMan is ready; he moves to keyed builds through the release (his testing: next cycle). Promote alpha -> private dev on owner's go.
