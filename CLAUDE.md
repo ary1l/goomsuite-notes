@@ -132,6 +132,11 @@ private alpha or dev and untested in game unless it says so.
   claude/sp-icons-*, st-queued-*, v0987-*; optional: delete ary1l/simplelog, ary1l/einherjar.
 - Owner is short on patience: be brief, act, don't restate.
 
+## 1.0 ideas (owner Dec 12; not started)
+- goomui "free buttons" controller page: binds any button the crossbar doesn't use to a command, like Thorny's cBind
+  (MIT), skipping L2 / R2 / face buttons the crossbar takes.
+- Tourist loading pictures: a better way than a plain overlay to put the selected GoomSuite mascot on them.
+
 ## Facts learned (keep)
 - ffi: anchor every ffi.new reached only via ffi.cast (goomui .104 crash: GC freed it, heap corrupted).
 - Owner's JIT is moonjit 2.2.0; most module KB was JIT recording churn. goomui sets maxtrace 16000 / maxmcode 16384.
