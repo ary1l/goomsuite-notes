@@ -134,7 +134,9 @@ Keep it under 25 lines and replace stale lines; don't append forever.
   Perf .107 -> .109 (11076e0 crystal/tint branchless): compiled 6672 -> 710, aborts 3291 -> 658, flushes 9 -> 0 (not combat);
   Hotbars 234 -> 96 KB/s, Rings 251 -> 77, Party 168 -> 64. Most module KB was JIT recording churn, not module Lua.
   fec4d08 (.110, untested): fade branchless via set_hub, draw_crystal jit.off. /goomui perf prints flush causes (1f188bd).
-  Left: err 7/16/5 small (bar.lua:2263, ring 2507, goomui 432, party 946, bufftimers 199). Next: owner's combat perf 20.
+  .110 (not combat): frame 1.26 ms avg / 3.5 longest; aborts 168, flushes 0; Hotbars 99, Party 77, Target bar 78, Rings 49 KB/s; Lua 471 KB/s total.
+  e34eac0 (.111, untested): hotbar refresh/pstate GetPlayer/GetParty once per frame. Party/hotbar row Lua scanned: no obvious allocs left;
+  rest needs perf.sub rows inside theme.draw / gdifonts put, or a combat run. Owner hasn't run perf in combat yet.
 - Plan: monkey (a tester) tries dev; release maybe over the weekend.
 - 0.98.0.8 also brings the stable fix for the Log crash, and the Dev builds option.
 - Stale branches to delete (the owner, in the web UI):
