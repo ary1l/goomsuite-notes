@@ -35,6 +35,7 @@ Everything else in this file applies to goomui too. goomui only:
 - **Hand off:** goomui's changes go in the State section below too.
 
 ## Branches and releases (strict)
+- Owner (Dec 12): always OK to push / merge straight into private `alpha`, no PR, no asking. Never dev or public without asking.
 - New work goes to **`alpha`** first, in both private repos (`git push private alpha`; the owner's channel: app Home, Ctrl+Alt+A, "Alpha builds"; branch `builds-alpha`). Until the owner deletes the public `alpha`/`dev`, push them there too only when a step says so.
   - Promote to `dev` only when the owner says (after testing): `git checkout dev && git merge --ff-only alpha && git push private dev`. Keep dev an ancestor of alpha; a fix needed on dev goes to alpha first, then promote.
   - Same `dev.yml` builds both, one run counter: later build always newer.
