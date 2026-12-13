@@ -108,6 +108,7 @@ Keep it under 25 lines and replace stale lines; don't append forever.
 ## State (update me)
 Stable: 0.98.1 (both), released Dec 12 22:53 UTC (security; needs the owner's signature: sign.sh release-all 0.98.1, then attach each .sig to its release). Next: testing and debugging,
 then 1.0. Notes for players: .github/release-notes.md (release.yml uses it when its first line names the version).
+- **Owner rule (Dec 13):** before usage or context limits, stop at a decent point, push finished work to alpha, and write a handoff in /mnt/project-files/goomsuite/handoff/ (done, in progress, next steps, build numbers).
 **Features locked (owner, Dec 12):** no new features for 0.99/1.0; only bug fixes and polish unless the owner says otherwise.
 All below is on private alpha or dev and untested in game unless it says so.
 - **Owner confirmed in game (Dec 12):** Einherjar lamps, `/gcbug` window, hotbar burst / skillchain hints and weapon
