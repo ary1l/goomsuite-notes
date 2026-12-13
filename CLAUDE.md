@@ -125,6 +125,11 @@ All below is on private alpha or dev and untested in game unless it says so.
   hints, tHotBar / tCrossBar import, palette follows weapon + weapon ticks, Cure burst on undead, GEO / AAEV hidden in
   towns, Sortie boss room, icons set 4 (assets 642a2bd).
 - **GoomSwap:** grip spam fix (a0a4f8e, 76d3b16), "Pack, then Get gear" label (72faf72).
+- **Alpha Dec 13 (untested):** app Home at strip's left, long names cut, Settings gear button (3b3effc, 1085); Packer
+  three lists (shared / char.lua top-level `Packer` / job profile.Packer, most specific wins, 0 = none here;
+  gcpackerlist.Resolve/Merged), item find by name/id, have counts, page groups ('#Heading' in categories), Move to
+  Gear on job change, numbered bag rows (555e4d2, 1086). Owner's "12 Grape Daifuku every job change": not reproduced
+  (fill counts Inventory first, tested with a fake game); Get gear now says per supply what Inventory held.
 - **Security (Dec 12, alpha 1044 / 1056):** lac/assets pinned by commit, lac/assets/icons digests (manifest.py); text-only
   loaders (goomui textload.lua); signed main releases: verify.lua, release.yml manifest, sign.sh; U.SIGN_KEY '' until the
   owner sends the public key. Open: DecentWarp 'event skipped' match (game line unverified), Windows CNG check untested.
