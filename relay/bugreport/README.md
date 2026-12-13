@@ -1,13 +1,13 @@
 # Bug report relay
 
-The app's Home > Report a problem posts here; this Worker opens an issue in `ary1l/goomswap`, and GitHub emails you.
-Players need no GitHub account and give no email. Reports are public issues (character names and the Windows user
-name are already left out by the app).
+The app's Home > Report a problem posts here; this Worker opens an issue in the private `GoomSuite/goomswap-dev`,
+and GitHub emails you. Players need no GitHub account and give no email (character names and the Windows user name
+are already left out by the app).
 
 ## Set up (once)
 
-1. **Token:** github.com/settings/personal-access-tokens/new. Resource owner: your account. Repository access: Only
-   select repositories > goomswap. Permissions > Repository > Issues: Read and write. Generate, copy it.
+1. **Token:** github.com/settings/personal-access-tokens/new. Resource owner: GoomSuite. Repository access: Only
+   select repositories > goomswap-dev. Permissions > Repository > Issues: Read and write. Generate, copy it.
 2. **Cloudflare:** sign up free at dash.cloudflare.com. Workers & Pages > Create > Start with Hello World. Name:
    `goomsuite-report`. Deploy.
 3. **Code:** Edit code, replace everything with `worker.js` from this folder, Deploy.

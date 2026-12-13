@@ -3,7 +3,7 @@
 // Players need no GitHub account and give no email. Abuse limits: body size, field sizes, per-IP rate limit,
 // the app's header (a speed bump, not a lock).
 
-const REPO = 'ary1l/goomswap';
+const REPO = 'GoomSuite/goomswap-dev'; // private: reports hold versions, zone, job and error traces
 const MAX_BODY = 24000;      // bytes, whole request
 const MAX_TEXT = 4000;       // what the player typed
 const MAX_INFO = 12000;      // diagnostics (version, folders with the Windows user left out, recent notes)
