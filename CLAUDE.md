@@ -130,6 +130,9 @@ All below is on private alpha or dev and untested in game unless it says so.
   gcpackerlist.Resolve/Merged), item find by name/id, have counts, page groups ('#Heading' in categories), Move to
   Gear on job change, numbered bag rows (555e4d2, 1086). Owner's "12 Grape Daifuku every job change": not reproduced
   (fill counts Inventory first, tested with a fake game); Get gear now says per supply what Inventory held.
+  goomui: Timers recast icons crash fixed (25ff1ca, 1099, owner confirmed); target bar self-debuff row
+  (timers_dmode 'tbar', amber '##thud_self' opposite the mob row), Target bar page in tabs, Detach inline boxes,
+  Above/Below, Reset position (284b8ac, 1100).
 - **Security (Dec 12, alpha 1044 / 1056):** lac/assets pinned by commit, lac/assets/icons digests (manifest.py); text-only
   loaders (goomui textload.lua); signed main releases: verify.lua, release.yml manifest, sign.sh; U.SIGN_KEY '' until the
   owner sends the public key. Open: DecentWarp 'event skipped' match (game line unverified), Windows CNG check untested.
